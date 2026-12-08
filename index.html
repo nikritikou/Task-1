@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Movie Dates</title>
+<title>Task 1</title>
 
 <style>
 * {
@@ -21,47 +21,65 @@ body {
   background: #62564d;
   font-family: "Century Gothic", CenturyGothic, sans-serif;
   color: #ffffff;
-  padding: 20px;
+  padding: 25px;
 }
 
 .card {
-  background: transparent;
-  padding: 40px 25px;
-  max-width: 520px;
+  padding: 45px 20px;
+  max-width: 850px;
   width: 100%;
   text-align: center;
 }
 
 h1 {
   color: #ffffff;
-  font-size: 32px;
+  font-size: 64px;
   font-weight: normal;
-  letter-spacing: 3px;
-  margin-bottom: 15px;
+  letter-spacing: 5px;
+  margin: 25px 0;
 }
 
 .subtitle {
-  font-size: 14px;
-  letter-spacing: 1px;
-  opacity: 0.85;
+  font-size: 28px;
+  letter-spacing: 2px;
 }
 
 .question {
-  font-size: 22px;
+  font-size: 44px;
   font-weight: normal;
+  margin: 45px 0;
+  line-height: 1.5;
+}
+
+.message {
+  font-size: 40px;
   margin: 35px 0;
-  line-height: 1.6;
+  color: #ffffff;
+  line-height: 1.5;
+  min-height: 55px;
+}
+
+.final-text {
+  font-size: 32px;
+  line-height: 1.8;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.heart {
+  font-size: 65px;
+  margin-bottom: 20px;
 }
 
 button {
   background: transparent;
   color: #ffffff;
-  border: 1px solid #ffffff;
-  padding: 13px 30px;
-  margin: 8px;
-  border-radius: 3px;
+  border: 2px solid #ffffff;
+  padding: 22px 40px;
+  margin: 12px;
+  border-radius: 4px;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 30px;
   cursor: pointer;
   transition: .3s;
 }
@@ -71,50 +89,126 @@ button:hover {
   color: #62564d;
 }
 
-button:disabled {
-  opacity: 0.5;
-  cursor: default;
+.hidden {
+  display: none !important;
 }
 
-.message {
-  font-size: 20px;
-  margin: 25px 0;
-  color: #ffffff;
-  line-height: 1.5;
+/* INTRO */
+
+#readyArea {
+  cursor: pointer;
+  user-select: none;
+  padding: 20px;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.final-text {
-  font-size: 16px;
-  line-height: 1.9;
-  text-align: center;
-  margin-top: 25px;
-}
-
-.maestro-image {
-  width: 100%;
-  max-width: 420px;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  margin: 25px auto;
-  display: block;
-  border-radius: 4px;
-}
-
-.heart {
-  font-size: 30px;
+.ready-heart {
+  font-size: 65px;
   margin-bottom: 15px;
 }
 
-.hidden {
-  display: none;
+.ready-title {
+  font-size: 64px;
+  letter-spacing: 5px;
+  margin: 20px 0;
+}
+
+.ready-subtitle {
+  font-size: 34px;
+  margin-top: 25px;
+}
+
+/* INSTAGRAM HEART ANIMATION */
+
+.heart-animation {
+  font-size: 120px;
+  display: inline-block;
+  animation: heartPop .8s ease forwards;
+  margin: 20px 0;
+  filter: drop-shadow(0 5px 15px #ffffff44);
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.4);
+    opacity: 1;
+  }
+  60% {
+    transform: scale(.85);
+  }
+  80% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 #number {
-  font-size: 13px;
-  letter-spacing: 2px;
-  opacity: 0.75;
+  font-size: 26px;
+  letter-spacing: 3px;
+  opacity: 0.8;
+  margin-bottom: 30px;
 }
 
+/* MAESTRO PHOTO */
+
+.maestro-image {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  height: auto;
+  object-fit: contain;
+  margin: 45px auto;
+  border-radius: 4px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .card {
+    padding: 30px 10px;
+  }
+
+  h1, .ready-title {
+    font-size: 48px;
+  }
+
+  .question {
+    font-size: 32px;
+  }
+
+  .message {
+    font-size: 30px;
+  }
+
+  .final-text {
+    font-size: 23px;
+  }
+
+  button {
+    font-size: 23px;
+    padding: 17px 25px;
+  }
+
+  .subtitle {
+    font-size: 23px;
+  }
+
+  .ready-subtitle {
+    font-size: 28px;
+  }
+
+  .maestro-image {
+    width: 100%;
+    height: auto;
+  }
+}
 </style>
 </head>
 
@@ -122,23 +216,28 @@ button:disabled {
 
 <div class="card">
 
-  <!-- INTRO -->
+  <!-- START SCREEN -->
 
   <div id="intro">
 
-    <div class="heart">🤍</div>
+    <div id="readyArea">
 
-    <h1>Movie Dates</h1>
+      <div class="ready-heart">🤍</div>
 
-    <p class="subtitle">
-      Ένα πολύ σημαντικό ερωτηματολόγιο.
-    </p>
+      <h1 class="ready-title">Task 1</h1>
 
-    <br>
+      <p class="ready-subtitle">Ready?</p>
 
-    <button onclick="start()">
-      Ξεκινάμε
-    </button>
+    </div>
+
+  </div>
+
+
+  <!-- HEART ANIMATION -->
+
+  <div id="heartResult" class="hidden">
+
+    <div class="heart-animation">🤍</div>
 
   </div>
 
@@ -207,6 +306,7 @@ button:disabled {
 
     </div>
 
+
     <!-- MAESTRO PHOTO -->
 
     <img
@@ -214,8 +314,6 @@ button:disabled {
       alt="Maestro"
       class="maestro-image"
     >
-
-    <br>
 
     <button onclick="this.innerText='Η συμφωνία κατοχυρώθηκε 🤍'">
       Αποδέχομαι την ευθύνη μου 🤍
@@ -227,6 +325,66 @@ button:disabled {
 
 
 <script>
+
+// DOUBLE CLICK AND DOUBLE TAP
+
+let lastTap = 0;
+let started = false;
+
+function startExperience() {
+
+  if (started) return;
+
+  started = true;
+
+  document.getElementById("intro")
+    .classList.add("hidden");
+
+  document.getElementById("heartResult")
+    .classList.remove("hidden");
+
+  // Show heart animation, then start quiz automatically
+
+  setTimeout(() => {
+
+    document.getElementById("heartResult")
+      .classList.add("hidden");
+
+    document.getElementById("quiz")
+      .classList.remove("hidden");
+
+    showQuestion();
+
+  }, 1000);
+
+}
+
+
+// Double click for desktop
+
+document.getElementById("readyArea")
+  .addEventListener("dblclick", startExperience);
+
+
+// Double tap for mobile
+
+document.getElementById("readyArea")
+  .addEventListener("touchend", function(event) {
+
+    event.preventDefault();
+
+    const now = Date.now();
+
+    if (now - lastTap < 450 && lastTap !== 0) {
+
+      startExperience();
+
+    }
+
+    lastTap = now;
+
+  }, { passive: false });
+
 
 // QUESTIONS
 
@@ -264,21 +422,6 @@ const questions = [
 let current = 0;
 
 
-// START QUIZ
-
-function start() {
-
-  document.getElementById("intro")
-    .classList.add("hidden");
-
-  document.getElementById("quiz")
-    .classList.remove("hidden");
-
-  showQuestion();
-
-}
-
-
 // SHOW QUESTION
 
 function showQuestion() {
@@ -294,14 +437,6 @@ function showQuestion() {
   document.getElementById("next")
     .classList.add("hidden");
 
-  document.querySelectorAll("#quiz button").forEach(button => {
-
-    if (button.id !== "next") {
-      button.disabled = false;
-    }
-
-  });
-
 }
 
 
@@ -309,16 +444,12 @@ function showQuestion() {
 
 function answer(choice) {
 
+  // The user can change their answer as many times as they want
+
   document.getElementById("message").innerText =
     questions[current].answers[choice];
 
-  document.querySelectorAll("#quiz button").forEach(button => {
-
-    if (button.id !== "next") {
-      button.disabled = true;
-    }
-
-  });
+  // Show next button after first answer
 
   document.getElementById("next")
     .classList.remove("hidden");
@@ -352,4 +483,3 @@ function nextQuestion() {
 
 </body>
 </html>
-

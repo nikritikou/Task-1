@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Movie Dates</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #62564d;
+  font-family: "Century Gothic", CenturyGothic, sans-serif;
+  color: #ffffff;
+  padding: 20px;
+}
+
+.card {
+  background: transparent;
+  padding: 40px 25px;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+}
+
+h1 {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: normal;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  font-size: 14px;
+  letter-spacing: 1px;
+  opacity: 0.85;
+}
+
+.question {
+  font-size: 22px;
+  font-weight: normal;
+  margin: 35px 0;
+  line-height: 1.6;
+}
+
+button {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  padding: 13px 30px;
+  margin: 8px;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: #ffffff;
+  color: #62564d;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.message {
+  font-size: 20px;
+  margin: 25px 0;
+  color: #ffffff;
+  line-height: 1.5;
+}
+
+.final-text {
+  font-size: 16px;
+  line-height: 1.9;
+  text-align: center;
+  margin-top: 25px;
+}
+
+.maestro-image {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: 25px auto;
+  display: block;
+  border-radius: 4px;
+}
+
+.heart {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.hidden {
+  display: none;
+}
+
+#number {
+  font-size: 13px;
+  letter-spacing: 2px;
+  opacity: 0.75;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- INTRO -->
+
+  <div id="intro">
+
+    <div class="heart">🤍</div>
+
+    <h1>Movie Dates</h1>
+
+    <p class="subtitle">
+      Ένα πολύ σημαντικό ερωτηματολόγιο.
+    </p>
+
+    <br>
+
+    <button onclick="start()">
+      Ξεκινάμε
+    </button>
+
+  </div>
+
+
+  <!-- QUIZ -->
+
+  <div id="quiz" class="hidden">
+
+    <p id="number"></p>
+
+    <div class="question" id="question"></div>
+
+    <button onclick="answer('ναι')">
+      ναι
+    </button>
+
+    <button onclick="answer('ΝΑΙ')">
+      ΝΑΙ
+    </button>
+
+    <div class="message" id="message"></div>
+
+    <button
+      id="next"
+      class="hidden"
+      onclick="nextQuestion()"
+    >
+      Συνέχεια
+    </button>
+
+  </div>
+
+
+  <!-- FINAL MESSAGE -->
+
+  <div id="final" class="hidden">
+
+    <div class="heart">🤍</div>
+
+    <h1>Movie Dates</h1>
+
+    <p class="subtitle">
+      Έχουμε μια συμφωνία!
+    </p>
+
+    <div class="final-text">
+
+      Εκτός από τα tasks που συμφωνήσαμε χθες
+      ότι θα σου βάζω, σκέφτηκα να προσθέσω
+      ακόμα ένα στη λίστα.
+
+      <br><br>
+
+      Έχεις (άρα έχουμε 😌) ένα extra task:
+      να δούμε <b>19 επεισόδια από το Maestro</b>
+      μέχρι την Παρασκευή 18/12, που κάνει
+      πρεμιέρα η νέα σεζόν.
+
+      <br><br>
+
+      <b>
+        Δεν σε ρωτάω αν συμφωνείς, έχεις
+        απαντήσει 3 φορές ΝΑΙ
+        (απολύτως δική σου επιλογή και ευθύνη).
+      </b>
+
+    </div>
+
+    <!-- MAESTRO PHOTO -->
+
+    <img
+      src="maestro.jpg"
+      alt="Maestro"
+      class="maestro-image"
+    >
+
+    <br>
+
+    <button onclick="this.innerText='Η συμφωνία κατοχυρώθηκε 🤍'">
+      Αποδέχομαι την ευθύνη μου 🤍
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+// QUESTIONS
+
+const questions = [
+
+  {
+    q: "Με εμπιστεύεσαι;",
+
+    answers: {
+      "ναι": "Λάθος απάντηση 🙃",
+      "ΝΑΙ": "Ξανασκέψου το :)"
+    }
+  },
+
+  {
+    q: "Είσαι σίγουρος;",
+
+    answers: {
+      "ναι": "Λάθος απάντηση 🙃",
+      "ΝΑΙ": "Κακό του κεφαλιού σου :)"
+    }
+  },
+
+  {
+    q: "Θα δεχόσουν να κάνεις κάτι που θα σου έλεγα χωρίς να το σκεφτείς;",
+
+    answers: {
+      "ναι": "Έπρεπε να απαντήσεις ΝΑΙ 🤨",
+      "ΝΑΙ": "Well... :)"
+    }
+  }
+
+];
+
+let current = 0;
+
+
+// START QUIZ
+
+function start() {
+
+  document.getElementById("intro")
+    .classList.add("hidden");
+
+  document.getElementById("quiz")
+    .classList.remove("hidden");
+
+  showQuestion();
+
+}
+
+
+// SHOW QUESTION
+
+function showQuestion() {
+
+  document.getElementById("number").innerText =
+    `Ερώτηση ${current + 1} από 3`;
+
+  document.getElementById("question").innerText =
+    questions[current].q;
+
+  document.getElementById("message").innerText = "";
+
+  document.getElementById("next")
+    .classList.add("hidden");
+
+  document.querySelectorAll("#quiz button").forEach(button => {
+
+    if (button.id !== "next") {
+      button.disabled = false;
+    }
+
+  });
+
+}
+
+
+// ANSWER
+
+function answer(choice) {
+
+  document.getElementById("message").innerText =
+    questions[current].answers[choice];
+
+  document.querySelectorAll("#quiz button").forEach(button => {
+
+    if (button.id !== "next") {
+      button.disabled = true;
+    }
+
+  });
+
+  document.getElementById("next")
+    .classList.remove("hidden");
+
+}
+
+
+// NEXT QUESTION
+
+function nextQuestion() {
+
+  current++;
+
+  if (current < questions.length) {
+
+    showQuestion();
+
+  } else {
+
+    document.getElementById("quiz")
+      .classList.add("hidden");
+
+    document.getElementById("final")
+      .classList.remove("hidden");
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
